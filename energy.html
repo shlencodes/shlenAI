@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shlen AI | Discipline</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="energy">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Shlen AI home">
+      <span class="brandMark" aria-hidden="true">S</span>
+      <span>
+        <strong>Shlen AI</strong>
+        <small>Discipline vault</small>
+      </span>
+    </a>
+
+    <nav class="navLinks" aria-label="Main navigation">
+      <a class="navLink" href="index.html">Home</a>
+      <a class="navLink" href="planner.html">Workout</a>
+      <a class="navLink" href="diet.html">Diet</a>
+      <a class="navLink" href="vibe.html">Vibe</a>
+      <a class="navLink" href="profile.html">Profile</a>
+    </nav>
+
+    <div class="topActions">
+      <a class="energyPill active" href="energy.html" aria-label="Open Discipline page">
+        <span class="energyBubble" aria-hidden="true">&#9889;</span>
+        <span>
+          <strong data-energy-count>0</strong>
+          <small>Discipline</small>
+        </span>
+      </a>
+      <a class="authPill" href="profile.html" data-auth-entry>Profile</a>
+    </div>
+  </header>
+
+  <main class="shell energyLayout">
+    <section class="energyHero" aria-labelledby="energyTitle">
+      <span class="bigEnergy" aria-hidden="true">&#9889;</span>
+      <p class="eyebrow">Reward system</p>
+      <h1 id="energyTitle">Discipline points</h1>
+      <p>
+        Discipline points are your consistency currency. Use them for streak restores, aura upgrades, and future premium public features.
+      </p>
+      <div class="progressTrack" aria-label="Discipline progress to gift box">
+        <span class="progressFill" data-gift-progress></span>
+      </div>
+      <div class="splitLine">
+        <span><b data-energy-count>0</b> saved</span>
+        <span><b data-gift-left>20</b> to gift</span>
+      </div>
+    </section>
+
+    <section class="rulesPanel" aria-label="Discipline rules">
+      <h2>How discipline works</h2>
+
+      <article class="ruleRow">
+        <span>1</span>
+        <div>
+          <h3>Earn</h3>
+          <p>Complete each 7-day milestone and Shlen AI adds 1 discipline point to your account.</p>
+        </div>
+      </article>
+
+      <article class="ruleRow">
+        <span>2</span>
+        <div>
+          <h3>Use</h3>
+          <p>Spend discipline points on streak restores, aura details, visual upgrades, and later premium public features.</p>
+        </div>
+      </article>
+
+      <article class="ruleRow">
+        <span>3</span>
+        <div>
+          <h3>Unlock</h3>
+          <p>Reach 20 points to open a surprise gift box. Owner mode can stay free when login arrives.</p>
+        </div>
+      </article>
+
+      <article class="ruleRow">
+        <span>R</span>
+        <div>
+          <h3>Restore</h3>
+          <p>Streak restore is planned for honest misses. Backend server time will protect it before publishing.</p>
+        </div>
+      </article>
+
+      <a class="actionBtn" href="index.html">
+        Back home
+        <span aria-hidden="true">&#8250;</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shlen AI | Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="profile">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Shlen AI home">
+      <span class="brandMark" aria-hidden="true">S</span>
+      <span>
+        <strong>Shlen AI</strong>
+        <small>Personal profile</small>
+      </span>
+    </a>
+
+    <nav class="navLinks" aria-label="Main navigation">
+      <a class="navLink" href="index.html">Home</a>
+      <a class="navLink" href="planner.html">Workout</a>
+      <a class="navLink" href="diet.html">Diet</a>
+      <a class="navLink" href="vibe.html">Vibe</a>
+      <a class="navLink active" href="profile.html">Profile</a>
+    </nav>
+
+    <div class="topActions">
+      <a class="energyPill" href="energy.html" aria-label="Open Discipline page">
+        <span class="energyBubble" aria-hidden="true">&#9889;</span>
+        <span><strong data-energy-count>0</strong><small>Discipline</small></span>
+      </a>
+      <a class="authPill" href="profile.html" data-auth-entry>Profile</a>
+    </div>
+  </header>
+
+  <main class="shell profilePage">
+    <section class="plannerHeroBand" aria-labelledby="profileTitle">
+      <p class="eyebrow">Account center</p>
+      <h1 id="profileTitle">Your personal profile</h1>
+      <p>Every target, plan, and streak belongs to your account and stays available when you log in again.</p>
+      <div class="heroStatsRow">
+        <div><span>Username</span><strong data-profile-username>guest</strong></div>
+        <div><span>Contact</span><strong data-profile-contact>not set</strong></div>
+        <div><span>Saved targets</span><strong><b data-profile-target-count>0</b></strong></div>
+        <div><span>Account tier</span><strong data-profile-tier>free</strong></div>
+      </div>
+    </section>
+
+    <section class="plannerGridV2">
+      <article class="panelCard">
+        <div class="panelTitleRow">
+          <h2>Identity details</h2>
+          <a class="ghostBtn" href="profile.html">Guest mode</a>
+        </div>
+        <p class="panelCopy">Login by email/phone, with a unique username. Profile image is optional and currently omitted.</p>
+
+        <div class="aiFormGrid">
+          <label>
+            <span class="fieldLabel">Display name</span>
+            <input class="field" type="text" maxlength="40" data-profile-input="name">
+          </label>
+          <label>
+            <span class="fieldLabel">Age</span>
+            <input class="field" type="number" min="13" max="80" step="1" data-profile-input="age">
+          </label>
+          <label>
+            <span class="fieldLabel">Gender</span>
+            <select class="field" data-profile-input="gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="non-binary">Non-binary</option>
+            </select>
+          </label>
+          <label>
+            <span class="fieldLabel">Height (cm)</span>
+            <input class="field" type="number" min="130" max="230" step="1" data-profile-input="heightCm">
+          </label>
+          <label>
+            <span class="fieldLabel">Weight (kg)</span>
+            <input class="field" type="number" min="35" max="220" step="0.1" data-profile-input="weightKg">
+          </label>
+          <label>
+            <span class="fieldLabel">Budget preference</span>
+            <select class="field" data-profile-input="budget">
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="buttonRow">
+          <button type="button" class="actionBtn" data-save-profile>Save profile <span aria-hidden="true">&#8250;</span></button>
+          <button type="button" class="ghostBtn" data-logout-user>Logout</button>
+        </div>
+      </article>
+
+      <article class="panelCard">
+        <h2>Targets vault</h2>
+        <p class="panelCopy">Save as many targets as you want. AI uses this vault to personalize plans for each user.</p>
+        <div class="buttonRow">
+          <input class="field targetInput" type="text" maxlength="60" data-target-input placeholder="Example: 3 month lean muscle with visible abs">
+          <button type="button" class="ghostBtn" data-add-target>Add target</button>
+        </div>
+        <div class="targetTagList" data-target-list></div>
+      </article>
+
+      <article class="panelCard">
+        <h2>Persistence and notifications</h2>
+        <p class="panelCopy">Your login is remembered on this device. Workout reminders can be switched on or off anytime.</p>
+        <div class="streakGrid">
+          <div><span>Remembered login</span><strong data-profile-remembered>Yes</strong></div>
+          <div><span>Reminder status</span><strong data-profile-reminder>Off</strong></div>
+          <div><span>Streak</span><strong><b data-streak-count>0</b> days</strong></div>
+          <div><span>Discipline</span><strong><b data-energy-count>0</b></strong></div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

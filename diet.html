@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shlen AI | Diet Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="diet">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Shlen AI home">
+      <span class="brandMark" aria-hidden="true">S</span>
+      <span>
+        <strong>Shlen AI</strong>
+        <small>Diet planner</small>
+      </span>
+    </a>
+    <nav class="navLinks" aria-label="Main navigation">
+      <a class="navLink" href="index.html">Home</a>
+      <a class="navLink" href="planner.html">Workout</a>
+      <a class="navLink active" href="diet.html">Diet</a>
+      <a class="navLink" href="vibe.html">Vibe</a>
+      <a class="navLink" href="profile.html">Profile</a>
+    </nav>
+    <div class="topActions">
+      <a class="energyPill" href="energy.html" aria-label="Open Discipline page">
+        <span class="energyBubble" aria-hidden="true">&#9889;</span>
+        <span><strong data-energy-count>0</strong><small>Discipline</small></span>
+      </a>
+      <a class="authPill" href="profile.html" data-auth-entry>Profile</a>
+    </div>
+  </header>
+
+  <main class="shell dietPage">
+    <section class="plannerHeroBand" aria-labelledby="dietTitle">
+      <p class="eyebrow">AI Diet Engine</p>
+      <h1 id="dietTitle">Fuel precision for every day</h1>
+      <p>
+        Build meal structure from your preference, budget, and goal. The diet layer syncs with workout tracking and daily nutrition logs.
+      </p>
+      <div class="heroStatsRow">
+        <div><span>Today</span><strong>Day <b data-current-day>1</b></strong></div>
+        <div><span>Goal</span><strong data-diet-goal-label>Lean Muscle</strong></div>
+        <div><span>Meals/day</span><strong><b data-diet-meals-day>4</b></strong></div>
+        <div><span>Discipline</span><strong><b data-energy-count>0</b> points</strong></div>
+      </div>
+    </section>
+
+    <section class="plannerGridV2 dietOnlyGrid">
+      <article class="panelCard aiBuilderCard">
+        <div class="panelTitleRow">
+          <h2>AI diet setup</h2>
+          <button type="button" class="ghostBtn" data-generate-diet>Generate meals</button>
+        </div>
+        <p class="panelCopy">Shlen AI will build a daily meal sequence that matches your training goal.</p>
+
+        <div class="aiFormGrid">
+          <label>
+            <span class="fieldLabel">Goal</span>
+            <select class="field" data-diet-field="goal">
+              <option value="lean-muscle">Lean muscle</option>
+              <option value="fat-loss">Fat loss</option>
+              <option value="maintenance">Maintenance</option>
+              <option value="performance">Performance</option>
+            </select>
+          </label>
+          <label>
+            <span class="fieldLabel">Diet style</span>
+            <select class="field" data-diet-field="style">
+              <option value="balanced">Balanced</option>
+              <option value="high-protein">High protein</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+            </select>
+          </label>
+          <label>
+            <span class="fieldLabel">Meals per day</span>
+            <input class="field" type="number" min="3" max="6" step="1" data-diet-field="mealsPerDay">
+          </label>
+          <label>
+            <span class="fieldLabel">Budget level</span>
+            <select class="field" data-diet-field="budget">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label class="fullRow">
+            <span class="fieldLabel">Foods to avoid</span>
+            <input class="field" type="text" maxlength="120" data-diet-field="avoid" placeholder="Example: lactose, peanuts, red meat">
+          </label>
+        </div>
+
+        <div class="buttonRow">
+          <button type="button" class="actionBtn" data-generate-diet>
+            Refresh AI meals
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+          <button type="button" class="ghostBtn" data-copy-diet-plan>Copy 7-day meals</button>
+        </div>
+      </article>
+
+      <article class="panelCard todayMissionCard">
+        <div class="panelTitleRow">
+          <h2>Today meal map</h2>
+          <button type="button" class="ghostBtn" data-open-planner>Open workout</button>
+        </div>
+        <p class="panelCopy">Generated from your goal and profile for Day <b data-current-day>1</b>.</p>
+        <div class="mealList" data-today-meals></div>
+      </article>
+
+      <article class="panelCard timelineCard">
+        <div class="panelTitleRow">
+          <h2>7-day meal board</h2>
+          <button type="button" class="ghostBtn" data-meal-map-toggle aria-expanded="false">Open map</button>
+        </div>
+        <p class="panelCopy">Preview each day without leaving the page.</p>
+        <div class="roadmapPanel" data-meal-map-panel hidden>
+          <div class="mealDayGrid" data-meal-map-grid></div>
+          <div class="timelinePreview" data-meal-preview>Choose any day to preview meals.</div>
+        </div>
+      </article>
+
+      <article class="panelCard nutritionCard">
+        <h2>Nutrition sync</h2>
+        <p class="panelCopy">These values are shared with workout tracking so your progress stays connected.</p>
+        <div class="targetGrid">
+          <div><span>Calories target</span><strong data-target-calories>0</strong></div>
+          <div><span>Protein target</span><strong data-target-protein>0 g</strong></div>
+          <div><span>Carbs target</span><strong data-target-carbs>0 g</strong></div>
+          <div><span>Fat target</span><strong data-target-fat>0 g</strong></div>
+          <div><span>Water target</span><strong data-target-water>0 L</strong></div>
+          <div><span>Today score</span><strong data-nutrition-score>0%</strong></div>
+        </div>
+        <div class="buttonRow">
+          <a class="ghostBtn" href="planner.html">Update today's log</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <dialog class="guideModal" data-meal-modal>
+    <div class="guideModalHead">
+      <h3 data-meal-modal-title>Meal recipe</h3>
+      <button type="button" class="ghostBtn" data-close-meal-modal>Close</button>
+    </div>
+    <img data-meal-modal-image alt="" class="guideImage">
+    <p class="miniCopy"><strong data-meal-modal-budget></strong></p>
+    <div class="guideCols">
+      <section>
+        <h4>Ingredients</h4>
+        <ul data-meal-modal-ingredients></ul>
+      </section>
+      <section>
+        <h4>Recipe</h4>
+        <ol data-meal-modal-steps></ol>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

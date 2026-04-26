@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shlen AI | Workout Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="planner">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Shlen AI home">
+      <span class="brandMark" aria-hidden="true">S</span>
+      <span>
+        <strong>Shlen AI</strong>
+        <small>Workout planner</small>
+      </span>
+    </a>
+    <nav class="navLinks" aria-label="Main navigation">
+      <a class="navLink" href="index.html">Home</a>
+      <a class="navLink active" href="planner.html">Workout</a>
+      <a class="navLink" href="diet.html">Diet</a>
+      <a class="navLink" href="vibe.html">Vibe</a>
+      <a class="navLink" href="profile.html">Profile</a>
+    </nav>
+    <div class="topActions">
+      <a class="energyPill" href="energy.html" aria-label="Open Discipline page">
+        <span class="energyBubble" aria-hidden="true">&#9889;</span>
+        <span><strong data-energy-count>0</strong><small>Discipline</small></span>
+      </a>
+      <a class="authPill" href="profile.html" data-auth-entry>Profile</a>
+    </div>
+  </header>
+
+  <main class="shell plannerPage">
+    <section class="plannerHeroBand" aria-labelledby="plannerTitle">
+      <p class="eyebrow">AI Workout Engine</p>
+      <h1 id="plannerTitle">Train today, level up daily</h1>
+      <p>
+        Your plan adjusts from your profile and consistency. Today stays in focus while the full 100-day arc remains one click away.
+      </p>
+      <div class="heroStatsRow">
+        <div><span>Today</span><strong>Day <b data-current-day>1</b></strong></div>
+        <div><span>Streak</span><strong><b data-streak-count>0</b> days</strong></div>
+        <div><span>Aura</span><strong data-aura>Spark</strong></div>
+        <div><span>Restore</span><strong><b data-restore-credits>0</b> credits</strong></div>
+      </div>
+    </section>
+
+    <section class="plannerGridV2">
+      <article class="panelCard aiBuilderCard">
+        <div class="panelTitleRow">
+          <h2>AI plan setup</h2>
+          <button type="button" class="ghostBtn" data-generate-workout>Generate plan</button>
+        </div>
+        <p class="panelCopy">Tell Shlen AI your profile and it will shape the training split, volume, and intensity.</p>
+
+        <div class="aiFormGrid">
+          <label>
+            <span class="fieldLabel">Age</span>
+            <input class="field" type="number" min="13" max="80" step="1" data-profile-field="age">
+          </label>
+          <label>
+            <span class="fieldLabel">Weight (kg)</span>
+            <input class="field" type="number" min="35" max="220" step="0.1" data-profile-field="weightKg">
+          </label>
+          <label>
+            <span class="fieldLabel">Gender</span>
+            <select class="field" data-profile-field="gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="non-binary">Non-binary</option>
+            </select>
+          </label>
+          <label>
+            <span class="fieldLabel">Height (cm)</span>
+            <input class="field" type="number" min="130" max="230" step="1" data-profile-field="heightCm">
+          </label>
+          <label>
+            <span class="fieldLabel">Goal</span>
+            <select class="field" data-profile-field="goal">
+              <option value="strength">Strength</option>
+              <option value="lean-muscle">Lean muscle</option>
+              <option value="fat-loss">Fat loss</option>
+              <option value="athletic">Athletic</option>
+            </select>
+          </label>
+          <label>
+            <span class="fieldLabel">Experience</span>
+            <select class="field" data-profile-field="level">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="professional">Professional</option>
+            </select>
+          </label>
+          <label>
+            <span class="fieldLabel">Days per week</span>
+            <input class="field" type="number" min="3" max="6" step="1" data-profile-field="daysPerWeek">
+          </label>
+          <label>
+            <span class="fieldLabel">Minutes per session</span>
+            <input class="field" type="number" min="25" max="120" step="5" data-profile-field="sessionMinutes">
+          </label>
+          <label>
+            <span class="fieldLabel">Equipment</span>
+            <select class="field" data-profile-field="equipment">
+              <option value="gym">Full gym</option>
+              <option value="home">Home setup</option>
+              <option value="minimal">Minimal tools</option>
+            </select>
+          </label>
+          <label class="fullRow">
+            <span class="fieldLabel">Injury or caution notes</span>
+            <input class="field" type="text" maxlength="120" data-profile-field="injuryNotes" placeholder="Example: knee pain, shoulder sensitivity">
+          </label>
+        </div>
+
+        <div class="buttonRow">
+          <button type="button" class="actionBtn" data-generate-workout>
+            Regenerate AI plan
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+          <button type="button" class="ghostBtn" data-copy-report>Copy daily summary</button>
+        </div>
+      </article>
+
+      <article class="panelCard todayMissionCard">
+        <div class="panelTitleRow">
+          <h2>Today mission</h2>
+          <button type="button" class="ghostBtn" data-mark-day-done>Mark done</button>
+        </div>
+        <p class="panelCopy">
+          Day <b data-current-day>1</b> of <span data-total-days>100</span> |
+          <span data-workout-focus>Focus</span> |
+          <span data-workout-intensity>Intensity</span>
+        </p>
+
+        <div class="progressTrack">
+          <span class="progressFill" data-day-progress-fill></span>
+        </div>
+        <p class="miniCopy"><span data-day-progress-text>0 / 0 exercises</span></p>
+
+        <div class="missionList" data-workout-list></div>
+
+        <div class="completionPulse" data-completion-feedback hidden>
+          <strong>Day complete</strong>
+          <small>Streak protected and progress synced.</small>
+        </div>
+      </article>
+
+      <article class="panelCard timelineCard">
+        <div class="panelTitleRow">
+          <h2>100-day timeline</h2>
+          <button type="button" class="ghostBtn" data-plan-toggle aria-expanded="false">Open full map</button>
+        </div>
+        <p class="panelCopy">Only today is shown on mission card. Open the hidden bar to inspect every day.</p>
+        <div class="todayMapSlot">
+          <span>Day <b data-current-day>1</b></span>
+          <small data-current-title>Today title</small>
+        </div>
+        <div class="roadmapPanel" data-plan-panel hidden>
+          <div class="timelineGrid" data-plan-grid></div>
+          <div class="timelinePreview" data-plan-preview>Choose any day tile to preview.</div>
+        </div>
+      </article>
+
+      <article class="panelCard streakCard">
+        <h2>Streak and rewards</h2>
+        <div class="streakGrid">
+          <div><span>Current</span><strong><b data-streak-count>0</b> days</strong></div>
+          <div><span>Best</span><strong><b data-best-streak>0</b> days</strong></div>
+          <div><span>Recoverable</span><strong><b data-recoverable-streak>0</b> days</strong></div>
+          <div><span>Discipline</span><strong><b data-energy-count>0</b> points</strong></div>
+        </div>
+        <p class="panelCopy">Every 7 streak days grants +1 discipline point. Every 14 streak days grants +1 restore credit.</p>
+        <div class="buttonRow">
+          <button type="button" class="ghostBtn" data-restore-streak>Restore streak</button>
+          <a class="ghostBtn" href="energy.html">Discipline details</a>
+        </div>
+      </article>
+
+      <article class="panelCard nutritionCard">
+        <div class="panelTitleRow">
+          <h2>Nutrition tracker</h2>
+          <button type="button" class="ghostBtn" data-autofill-nutrition>Auto-fill targets</button>
+        </div>
+
+        <div class="targetGrid">
+          <div><span>Calories</span><strong data-target-calories>0</strong></div>
+          <div><span>Protein</span><strong data-target-protein>0 g</strong></div>
+          <div><span>Carbs</span><strong data-target-carbs>0 g</strong></div>
+          <div><span>Fat</span><strong data-target-fat>0 g</strong></div>
+          <div><span>Water</span><strong data-target-water>0 L</strong></div>
+          <div><span>Daily score</span><strong data-nutrition-score>0%</strong></div>
+        </div>
+
+        <div class="aiFormGrid compact">
+          <label>
+            <span class="fieldLabel">Calories</span>
+            <input class="field" type="number" min="0" step="1" data-log-field="calories">
+          </label>
+          <label>
+            <span class="fieldLabel">Protein (g)</span>
+            <input class="field" type="number" min="0" step="1" data-log-field="protein">
+          </label>
+          <label>
+            <span class="fieldLabel">Carbs (g)</span>
+            <input class="field" type="number" min="0" step="1" data-log-field="carbs">
+          </label>
+          <label>
+            <span class="fieldLabel">Fat (g)</span>
+            <input class="field" type="number" min="0" step="1" data-log-field="fat">
+          </label>
+          <label>
+            <span class="fieldLabel">Water (L)</span>
+            <input class="field" type="number" min="0" step="0.1" data-log-field="water">
+          </label>
+        </div>
+
+        <div class="macroBars">
+          <div><span>Calories</span><i><b data-macro-fill="calories"></b></i></div>
+          <div><span>Protein</span><i><b data-macro-fill="protein"></b></i></div>
+          <div><span>Carbs</span><i><b data-macro-fill="carbs"></b></i></div>
+          <div><span>Fat</span><i><b data-macro-fill="fat"></b></i></div>
+          <div><span>Water</span><i><b data-macro-fill="water"></b></i></div>
+        </div>
+
+        <div class="buttonRow">
+          <button type="button" class="actionBtn" data-save-nutrition>
+            Save nutrition log
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="panelCard reminderCard">
+        <h2>Daily reminder</h2>
+        <p class="panelCopy">Set a fixed reminder time so the habit loop stays strong.</p>
+        <div class="buttonRow">
+          <label class="timeWrap">
+            <span class="fieldLabel">Reminder time</span>
+            <input class="field" type="time" data-reminder-time>
+          </label>
+          <button type="button" class="ghostBtn" data-toggle-reminder>Enable</button>
+          <button type="button" class="ghostBtn" data-test-reminder>Test now</button>
+        </div>
+        <p class="miniCopy" data-reminder-status>Notifications not configured yet.</p>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <dialog class="guideModal" data-workout-modal>
+    <div class="guideModalHead">
+      <h3 data-workout-modal-title>Exercise form</h3>
+      <button type="button" class="ghostBtn" data-close-workout-modal>Close</button>
+    </div>
+    <img data-workout-modal-image alt="" class="guideImage">
+    <p class="miniCopy" data-workout-modal-summary></p>
+    <div class="guideCols">
+      <section>
+        <h4>How to do it</h4>
+        <ol data-workout-modal-steps></ol>
+      </section>
+      <section>
+        <h4>Avoid this</h4>
+        <ul data-workout-modal-mistakes></ul>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

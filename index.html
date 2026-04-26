@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shlen AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Shlen AI home">
+      <span class="brandMark" aria-hidden="true">S</span>
+      <span>
+        <strong>Shlen AI</strong>
+        <small>Prime build mode</small>
+      </span>
+    </a>
+
+    <nav class="navLinks" aria-label="Main navigation">
+      <a class="navLink active" href="index.html">Home</a>
+      <a class="navLink" href="planner.html">Workout</a>
+      <a class="navLink" href="diet.html">Diet</a>
+      <a class="navLink" href="vibe.html">Vibe</a>
+      <a class="navLink" href="profile.html">Profile</a>
+    </nav>
+
+    <div class="topActions">
+      <a class="energyPill" href="energy.html" aria-label="Open Discipline page">
+        <span class="energyBubble" aria-hidden="true">&#9889;</span>
+        <span>
+          <strong data-energy-count>0</strong>
+          <small>Discipline</small>
+        </span>
+      </a>
+      <a class="authPill" href="profile.html" data-auth-entry>Profile</a>
+    </div>
+  </header>
+
+  <main class="shell homeLayout">
+    <section class="heroPanel" aria-labelledby="homeTitle">
+      <p class="eyebrow">AI workout planner</p>
+      <h1 id="homeTitle">Shlen AI</h1>
+      <p class="heroCopy">
+        Build your workout and diet plan from day one, tune it by level, and keep the whole 100-day arc close without crowding today's mission.
+      </p>
+
+      <div class="statsGrid" aria-label="Progress snapshot">
+        <article class="statBox">
+          <span>Current day</span>
+          <strong>Day <b data-current-day>1</b></strong>
+        </article>
+        <article class="statBox">
+          <span>Streak</span>
+          <strong><b data-streak-count>0</b> days</strong>
+        </article>
+        <article class="statBox">
+          <span>Aura</span>
+          <strong data-aura>Spark</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="plannerGrid" aria-label="AI planner entry points">
+      <article class="plannerCard" data-planner-card="workout">
+        <div class="cardTop">
+          <div>
+            <span class="cardKicker">Training</span>
+            <h2>AI Workout Planner</h2>
+          </div>
+          <span class="cardIcon" aria-hidden="true">W</span>
+        </div>
+
+        <div class="formStack">
+          <div>
+            <label class="fieldLabel">Experience level</label>
+            <div class="segments" role="group" aria-label="Workout experience level">
+              <button type="button" class="segment" data-level="beginner">Beginner</button>
+              <button type="button" class="segment" data-level="intermediate">Mid</button>
+              <button type="button" class="segment" data-level="professional">Pro</button>
+            </div>
+          </div>
+
+          <div class="twoFields">
+            <label>
+              <span class="fieldLabel">Days</span>
+              <input class="field" type="number" min="7" max="365" step="1" data-days-input aria-label="Workout plan days">
+            </label>
+            <label>
+              <span class="fieldLabel">Target</span>
+              <select class="field" data-goal-select aria-label="Workout target">
+                <option value="strength">Strength</option>
+                <option value="lean-muscle">Lean muscle</option>
+                <option value="fat-loss">Fat loss</option>
+                <option value="athletic">Athletic</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <button class="actionBtn" type="button" data-plan-submit>
+          Create workout plan
+          <span aria-hidden="true">&#8250;</span>
+        </button>
+      </article>
+
+      <article class="plannerCard dietCard" data-planner-card="diet">
+        <div class="cardTop">
+          <div>
+            <span class="cardKicker">Nutrition</span>
+            <h2>AI Diet Planner</h2>
+          </div>
+          <span class="cardIcon" aria-hidden="true">D</span>
+        </div>
+
+        <div class="formStack">
+          <div>
+            <label class="fieldLabel">Experience level</label>
+            <div class="segments" role="group" aria-label="Diet experience level">
+              <button type="button" class="segment" data-level="beginner">Beginner</button>
+              <button type="button" class="segment" data-level="intermediate">Mid</button>
+              <button type="button" class="segment" data-level="professional">Pro</button>
+            </div>
+          </div>
+
+          <div class="twoFields">
+            <label>
+              <span class="fieldLabel">Days</span>
+              <input class="field" type="number" min="7" max="365" step="1" data-days-input aria-label="Diet plan days">
+            </label>
+            <label>
+              <span class="fieldLabel">Target</span>
+              <select class="field" data-goal-select aria-label="Diet target">
+                <option value="lean-muscle">Lean muscle</option>
+                <option value="fat-loss">Fat loss</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="performance">Performance</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <button class="actionBtn" type="button" data-plan-submit>
+          Create diet plan
+          <span aria-hidden="true">&#8250;</span>
+        </button>
+      </article>
+    </section>
+
+    <aside class="sideRail" aria-label="Rewards and day overview">
+      <section class="infoCard">
+        <h2>Discipline points</h2>
+        <p>Earn 1 discipline point for every completed weekly milestone. A surprise gift box unlocks at 20 points.</p>
+        <div class="progressTrack" aria-label="Gift box progress">
+          <span class="progressFill" data-gift-progress></span>
+        </div>
+        <div class="splitLine">
+          <span><b data-gift-left>20</b> points left</span>
+          <a href="energy.html">View rules</a>
+        </div>
+      </section>
+
+      <section class="infoCard">
+        <h2>World clock</h2>
+        <p>Progress uses a UTC day key now, ready for server time later so public users cannot fake streaks.</p>
+        <div class="clockRow">
+          <span data-world-clock>UTC 00:00:00</span>
+          <span data-local-date>Today</span>
+        </div>
+      </section>
+
+      <section class="infoCard">
+        <h2>Vibing with the mood</h2>
+        <p>Generate multilingual playlists from your mood and energy, then sync that vibe to workout intensity.</p>
+        <div class="buttonRow">
+          <a class="actionBtn" href="vibe.html">Open vibe AI <span aria-hidden="true">&#8250;</span></a>
+        </div>
+      </section>
+
+      <section class="infoCard">
+        <div class="roadmapHead">
+          <div>
+            <h2>100-day arc</h2>
+            <p>Only today's slot stays visible until you open the full plan.</p>
+          </div>
+          <button class="ghostBtn" type="button" data-roadmap-toggle aria-expanded="false">Open</button>
+        </div>
+
+        <div class="todaySlot">
+          <span data-current-day>1</span>
+          <div>
+            <strong>Today's plan slot</strong>
+            <small>The workout details will appear here after we build planner.html.</small>
+          </div>
+        </div>
+
+        <div class="roadmapPanel" data-roadmap-panel hidden>
+          <div class="dayGrid" data-roadmap-days aria-label="Days 1 to 100"></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

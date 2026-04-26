@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shlen AI | Vibing with the Mood</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="vibe">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Shlen AI home">
+      <span class="brandMark" aria-hidden="true">S</span>
+      <span>
+        <strong>Shlen AI</strong>
+        <small>Vibing with the mood</small>
+      </span>
+    </a>
+    <nav class="navLinks" aria-label="Main navigation">
+      <a class="navLink" href="index.html">Home</a>
+      <a class="navLink" href="planner.html">Workout</a>
+      <a class="navLink" href="diet.html">Diet</a>
+      <a class="navLink active" href="vibe.html">Vibe</a>
+      <a class="navLink" href="profile.html">Profile</a>
+    </nav>
+    <div class="topActions">
+      <a class="energyPill" href="energy.html" aria-label="Open Discipline page">
+        <span class="energyBubble" aria-hidden="true">&#9889;</span>
+        <span><strong data-energy-count>0</strong><small>Discipline</small></span>
+      </a>
+      <a class="authPill" href="profile.html" data-auth-entry>Profile</a>
+    </div>
+  </header>
+
+  <main class="shell vibePage">
+    <section class="plannerHeroBand" aria-labelledby="vibeTitle">
+      <p class="eyebrow">AI Music Engine</p>
+      <h1 id="vibeTitle">Vibing with the mood</h1>
+      <p>Build multilingual Spotify playlist links from mood and energy, then auto-tune workout intensity from that same vibe.</p>
+      <div class="heroStatsRow">
+        <div><span>Today</span><strong>Day <b data-current-day>1</b></strong></div>
+        <div><span>Current mood</span><strong data-vibe-current-mood>Locked in</strong></div>
+        <div><span>Energy level</span><strong><b data-vibe-current-energy>7</b>/10</strong></div>
+        <div><span>Provider</span><strong data-vibe-provider-label>Not generated</strong></div>
+      </div>
+    </section>
+
+    <section class="vibeGrid">
+      <article class="panelCard">
+        <div class="panelTitleRow">
+          <h2>Playlist control AI</h2>
+          <button type="button" class="ghostBtn" data-vibe-generate>Generate playlist</button>
+        </div>
+        <p class="panelCopy">Set mood, language, and genre. Shlen AI returns fresh Spotify playlist links each run so your vibe stays dynamic.</p>
+
+        <div class="aiFormGrid">
+          <label>
+            <span class="fieldLabel">Mood</span>
+            <select class="field" data-vibe-field="mood">
+              <option value="locked-in">Locked in</option>
+              <option value="aggressive">Aggressive</option>
+              <option value="uplifted">Uplifted</option>
+              <option value="calm-focus">Calm focus</option>
+              <option value="recovery">Recovery</option>
+            </select>
+          </label>
+          <label>
+            <span class="fieldLabel">Energy (1-10)</span>
+            <input class="field" type="number" min="1" max="10" step="1" data-vibe-field="energy">
+          </label>
+          <label>
+            <span class="fieldLabel">Language</span>
+            <input class="field" type="text" maxlength="32" data-vibe-field="language" placeholder="English, Hindi, Punjabi, Tamil">
+          </label>
+          <label>
+            <span class="fieldLabel">Genre focus</span>
+            <input class="field" type="text" maxlength="40" data-vibe-field="genre" placeholder="Workout, EDM, Hip-Hop, Lofi">
+          </label>
+          <label>
+            <span class="fieldLabel">Playlist links</span>
+            <input class="field" type="number" min="8" max="40" step="1" data-vibe-field="size">
+          </label>
+        </div>
+
+        <div class="buttonRow">
+          <button type="button" class="actionBtn" data-vibe-sync-workout>Apply vibe to workout <span aria-hidden="true">&#8250;</span></button>
+        </div>
+        <p class="miniCopy" data-vibe-status>Ready. Generate your first mood playlist.</p>
+      </article>
+
+      <article class="panelCard">
+        <div class="panelTitleRow">
+          <h2>Workout suggestion by vibe</h2>
+          <span class="miniGhost" data-vibe-workout-level>Beginner</span>
+        </div>
+        <p class="panelCopy" data-vibe-workout-copy>Your mood profile will shape intensity, session duration, and focus.</p>
+        <div class="targetTagList" data-vibe-workout-tags></div>
+      </article>
+    </section>
+
+    <section class="panelCard">
+      <div class="panelTitleRow">
+        <h2>Spotify playlist links</h2>
+        <span class="miniGhost" data-vibe-provider>Waiting</span>
+      </div>
+      <p class="panelCopy">Open directly in Spotify app/web. Shlen AI does not store songs on your server.</p>
+      <div class="vibeTrackList" data-vibe-playlist-list></div>
+    </section>
+
+    <section class="panelCard">
+      <div class="panelTitleRow">
+        <h2>Shlen Playful AI Chat</h2>
+        <span class="miniGhost">Emotional support mode</span>
+      </div>
+      <p class="panelCopy">Talk like a friend. It adapts to mood, emotions, gym goals, study stress, and daily life.</p>
+      <div class="chatLog" data-vibe-chat-log></div>
+      <form class="chatForm" data-vibe-chat-form>
+        <input class="field" type="text" maxlength="400" data-vibe-chat-input placeholder="Type anything... mood, stress, gym plan, life stuff.">
+        <button type="submit" class="actionBtn">Send <span aria-hidden="true">&#8250;</span></button>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shlen AI | Owner Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="admin">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Shlen AI home">
+      <span class="brandMark" aria-hidden="true">S</span>
+      <span>
+        <strong>Shlen AI</strong>
+        <small>Owner console</small>
+      </span>
+    </a>
+
+    <nav class="navLinks" aria-label="Main navigation">
+      <a class="navLink" href="index.html">Home</a>
+      <a class="navLink" href="planner.html">Workout</a>
+      <a class="navLink" href="diet.html">Diet</a>
+      <a class="navLink" href="vibe.html">Vibe</a>
+      <a class="navLink" href="profile.html">Profile</a>
+    </nav>
+
+    <div class="topActions">
+      <a class="energyPill" href="energy.html" aria-label="Open Discipline page">
+        <span class="energyBubble" aria-hidden="true">&#9889;</span>
+        <span><strong data-energy-count>0</strong><small>Discipline</small></span>
+      </a>
+      <a class="authPill" href="profile.html" data-auth-entry>Profile</a>
+    </div>
+  </header>
+
+  <main class="shell profilePage">
+    <section class="plannerHeroBand" aria-labelledby="adminTitle">
+      <p class="eyebrow">Backend access</p>
+      <h1 id="adminTitle">Owner server console</h1>
+      <p>This page is owner-only and reads member data from your backend API in real time.</p>
+      <div class="heroStatsRow">
+        <div><span>Server</span><strong data-admin-origin>http://localhost:3000</strong></div>
+        <div><span>Members API</span><strong data-admin-endpoint>/api/admin/users</strong></div>
+        <div><span>Data file</span><strong data-admin-store>server-data/store.json</strong></div>
+        <div><span>Role gate</span><strong>Owner only</strong></div>
+      </div>
+    </section>
+
+    <section class="plannerGridV2">
+      <article class="panelCard" data-owner-panel>
+        <div class="panelTitleRow">
+          <h2>Registered users</h2>
+          <button type="button" class="ghostBtn" data-owner-refresh>Refresh</button>
+        </div>
+        <p class="panelCopy">Every account created with OTP verification appears here.</p>
+        <div class="ownerList" data-owner-users>Loading users...</div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
