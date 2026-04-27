@@ -2911,34 +2911,83 @@
     normalizeVibeState();
     const status = document.querySelector("[data-vibe-status]");
     if (status) {
-      status.textContent = "Generating playlist from mood and language...";
+      status.textContent = "Generating internet playlist links...";
     }
 
-    try {
-      const result = await apiRequest("/api/music/recommend", {
-        method: "POST",
-        body: JSON.stringify({
-          mood: state.vibeState.mood,
-          energy: state.vibeState.energy,
-          language: state.vibeState.language,
-          genre: state.vibeState.genre,
-          limit: state.vibeState.size
-        })
+    const playlists = buildInternetPlaylistLinks(state.vibeState);
+    state.vibeState.lastPlaylists = playlists.map(mapVibePlaylist).slice(0, clamp(Number(state.vibeState.size), 8, 40));
+    state.vibeState.lastProvider = "spotify-web-links";
+    state.vibeState.lastFetchedAt = nowIso();
+    saveState();
+    renderVibePage();
+    showToast("Playlist links ready.");
+  }
+
+  function vibeMoodKeywords(mood) {
+    const map = {
+      "locked-in": ["focus", "gym motivation", "beast mode", "high intensity"],
+      aggressive: ["hardcore workout", "rage gym", "power training", "intense"],
+      uplifted: ["happy workout", "feel good", "dance energy", "positive"],
+      "calm-focus": ["lofi focus", "deep focus", "calm beats", "mindful training"],
+      recovery: ["chill recovery", "soft beats", "relax", "healing vibes"]
+    };
+    return map[mood] || map["locked-in"];
+  }
+
+  function toSearchToken(value, fallback) {
+    const safe = String(value || "").trim();
+    if (!safe) {
+      return fallback;
+    }
+    return safe.replace(/\s+/g, " ").slice(0, 40);
+  }
+
+  function buildInternetPlaylistLinks(vibe) {
+    const limit = clamp(Number(vibe.size || 16), 8, 40);
+    const mood = String(vibe.mood || "locked-in");
+    const moodTerms = vibeMoodKeywords(mood);
+    const language = toSearchToken(vibe.language, "English");
+    const genre = toSearchToken(vibe.genre, "workout");
+    const energy = clamp(Number(vibe.energy || 7), 1, 10);
+    const energyTerm = energy >= 8 ? "high energy" : energy <= 3 ? "low energy" : "medium energy";
+    const baseTerms = [
+      language,
+      genre,
+      energyTerm,
+      prettify(mood),
+      "gym",
+      "playlist"
+    ];
+
+    const querySet = new Set();
+    for (let i = 0; i < moodTerms.length; i += 1) {
+      querySet.add([language, genre, moodTerms[i], "playlist"].join(" "));
+      querySet.add([genre, moodTerms[i], energyTerm, "mix"].join(" "));
+      querySet.add([language, moodTerms[i], "spotify playlist"].join(" "));
+    }
+
+    for (let j = 0; j < baseTerms.length; j += 1) {
+      querySet.add([language, baseTerms[j], genre, "playlist"].join(" "));
+    }
+
+    const queries = Array.from(querySet);
+    const rng = createRng(Date.now() + energy * 97);
+    const mixed = shuffleCopy(queries, rng);
+    const selected = [];
+    let index = 0;
+    while (selected.length < limit) {
+      const query = mixed[index % mixed.length] || [language, genre, "playlist"].join(" ");
+      selected.push({
+        id: "web-" + Date.now() + "-" + selected.length,
+        title: prettify(mood) + " " + prettify(genre) + " Mix " + (selected.length + 1),
+        owner: "Spotify Web",
+        description: "Open internet search playlist for: " + query,
+        url: "https://open.spotify.com/search/" + encodeURIComponent(query),
+        source: "internet-search"
       });
-
-      const playlists = Array.isArray(result.playlists) ? result.playlists : [];
-      state.vibeState.lastPlaylists = playlists.map(mapVibePlaylist).slice(0, clamp(Number(state.vibeState.size), 8, 40));
-      state.vibeState.lastProvider = String(result.provider || "spotify-search");
-      state.vibeState.lastFetchedAt = nowIso();
-      saveState();
-      renderVibePage();
-      showToast("Playlist links ready.");
-    } catch (error) {
-      if (status) {
-        status.textContent = "Unable to fetch playlist links right now.";
-      }
-      showToast(error.message || "Playlist generation failed.");
+      index += 1;
     }
+    return selected;
   }
 
   function renderVibePlaylists(playlists) {
@@ -3014,22 +3063,50 @@
       input.value = "";
       appendVibeChat("user", text);
       renderVibeChat();
-      try {
-        const result = await apiRequest("/api/ai/chat", {
-          method: "POST",
-          body: JSON.stringify({
-            message: text,
-            mood: state.vibeState.mood,
-            energy: state.vibeState.energy
-          })
-        });
-        appendVibeChat("ai", String(result.reply || "I am here with you. Tell me more."));
-      } catch (error) {
-        appendVibeChat("ai", error.message || "Chat is unavailable right now. Try again in a moment.");
-      }
+      const reply = generateLocalVibeReply(text, state.vibeState);
+      appendVibeChat("ai", reply);
       saveState();
       renderVibeChat();
     });
+  }
+
+  function generateLocalVibeReply(message, vibe) {
+    const text = String(message || "").trim();
+    const lower = text.toLowerCase();
+    const mood = prettify(vibe && vibe.mood ? vibe.mood : "locked-in");
+    const energy = clamp(Number(vibe && vibe.energy ? vibe.energy : 7), 1, 10);
+
+    if (!text) {
+      return "I am here. Tell me how you are feeling and I will help.";
+    }
+    if (/hi|hello|hey|yo/.test(lower)) {
+      return "Hey! I am with you. Mood looks " + mood + " and energy is " + energy + "/10. Want playlists, workout, or both?";
+    }
+    if (/sad|down|depress|cry|lonely|heartbroken/.test(lower)) {
+      return "I hear you. Take one small step right now: drink water, slow breathing for 60 seconds, then play a calm playlist. I am here with you.";
+    }
+    if (/anxious|panic|stress|overwhelm/.test(lower)) {
+      return "Lets slow it down. Inhale 4 seconds, exhale 6 seconds for 8 rounds. Then start with a 10 minute walk playlist.";
+    }
+    if (/study|exam|focus|work/.test(lower)) {
+      return "For focus mode: low lyric tracks, 25 minute work blocks, 5 minute breaks. I can generate a calm-focus playlist now.";
+    }
+    if (/sleep|insomnia|tired/.test(lower)) {
+      return "Try a recovery playlist at low volume, no screen brightness spikes, and a fixed sleep time tonight.";
+    }
+    if (/workout|gym|exercise|training/.test(lower)) {
+      return "For todays " + mood + " mood and " + energy + "/10 energy, go with a structured session and keep form clean. Want strength, hypertrophy, or fat-loss focus?";
+    }
+    if (/playlist|song|music|spotify/.test(lower)) {
+      return "Done. Hit Generate Playlist and I will create fresh Spotify internet links based on your mood, language, and genre.";
+    }
+    if (/diet|meal|protein|calorie/.test(lower)) {
+      return "Keep it simple: protein in each meal, enough water, and steady calories. If you want, I can align this with your workout intensity.";
+    }
+    if (/\?$/.test(text)) {
+      return "Good question. I can help with mood, workouts, diet, and playlist planning. Tell me your exact goal for today and I will break it down.";
+    }
+    return "Got you. Based on your " + mood + " vibe, take one clear action now and I will help you with the next step.";
   }
 
   function appendVibeChat(role, text) {
